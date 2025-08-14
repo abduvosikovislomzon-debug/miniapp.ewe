@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск в Telegram WebApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f5f5f5; padding: 20px; }
+        h1 { color: #333; }
+        input { width: 80%; padding: 10px; margin-top: 10px; border: 1px solid #ccc; border-radius: 8px; }
+        button { padding: 10px 20px; margin-top: 15px; background: #0088cc; color: white; border: none; border-radius: 8px; cursor: pointer; }
+        button:hover { background: #0077b3; }
+        .results { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Поиск</h1>
+    <input type="text" id="searchBox" placeholder="Введите запрос...">
+    <button onclick="search()">Искать</button>
+    <div class="results" id="results"></div>
+
+    <script>
+        function search() {
+            const query = document.getElementById("searchBox").value.trim();
+            const resultsDiv = document.getElementById("results");
+            if (!query) {
+                resultsDiv.innerHTML = "Введите что-то для поиска!";
+                return;
+            }
+            resultsDiv.innerHTML = `Результаты поиска для: <b>${query}</b>`;
+        }
+    </script>
+</body>
+</html>
